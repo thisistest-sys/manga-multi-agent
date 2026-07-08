@@ -1,0 +1,21 @@
+# Render Blueprint for manga-multi-agent public MCP
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: manga-mcp
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python mcp/http_app.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8000"
+    autoDeploy: true

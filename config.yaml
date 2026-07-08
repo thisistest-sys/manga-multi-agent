@@ -1,0 +1,6 @@
+manga_title: "Kaiju No. 8"
+workers: 4
+mangadex_api: https://api.mangadex.org
+output_dir: output
+retries: 3
+retry_backoff: 2

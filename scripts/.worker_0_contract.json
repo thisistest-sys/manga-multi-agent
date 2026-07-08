@@ -1,0 +1,9 @@
+{
+  "worker_id": 1,
+  "slice": [
+    0,
+    7
+  ],
+  "retries": 3,
+  "backoff": 2
+}
