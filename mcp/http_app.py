@@ -2,10 +2,10 @@
 """Public StreamableHTTP server for manga-multi-agent.
 
 Local:
-    python3 -m mcp.http_app
+    python mcp/http_app.py
 
 Render / generic host:
-    python3 -m mcp.http_app
+    python mcp/http_app.py
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
+from starlette.responses import JSONResponse
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
@@ -28,6 +29,11 @@ mcp = FastMCP(
     host=os.environ.get("HOST", "0.0.0.0"),
     port=int(os.environ.get("PORT", "8000")),
 )
+
+
+@mcp.custom_route("/health", methods=["GET"])
+def _health(request) -> JSONResponse:  # type: ignore[name-defined]
+    return JSONResponse({"status": "ok"})
 
 
 def _run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
